@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Founders | ANGRA Outdoor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Palette Outdoor Premium */
+      --bg: #f4f7f4;
+      --surface: #ffffff;
+      --text: #1b1d1b;
+      --muted: #4b5563;
+      --primary: #2e7d32; 
+      --secondary: #ff9800; 
+      --accent: #1b5e20;
+      --card-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      --glass: rgba(255,255,255,0.85);
+      --glow: rgba(255,152,0,0.3);
+    }
+    :root.dark {
+      --bg: #0a0f0a;
+      --surface: #121a12;
+      --text: #e2e8e2;
+      --muted: #94a3b8;
+      --primary: #4caf50;
+      --secondary: #ffa726;
+      --accent: #81c784;
+      --card-shadow: 0 15px 45px rgba(0,0,0,0.5);
+      --glass: rgba(18, 26, 18, 0.85);
+      --glow: rgba(255,167,38,0.2);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0; font-family: "Poppins", sans-serif;
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 15% 25%, rgba(46,125,50,0.08), transparent 35%),
+        radial-gradient(circle at 85% 75%, rgba(255,152,0,0.08), transparent 35%);
+      background-attachment: fixed;
+      color: var(--text);
+      transition: background 0.4s ease, color 0.3s ease;
+      opacity: 0;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 1200;
+      background: var(--glass);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(46,125,50,0.1);
+      padding: 12px 0;
+    }
+    .nav { width: 92%; max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .logo { 
+      width: 48px; height: 48px; border-radius: 12px; 
+      background: linear-gradient(135deg, var(--primary), #1b5e20); 
+      display: grid; place-items: center; color: white; font-weight: 800; font-size: 20px; 
+      box-shadow: 0 4px 15px rgba(46,125,50,0.3);
+    }
+    .brand-text h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.5px; }
+    .brand-text span { font-size: 11px; color: var(--secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+    
+    nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+    nav a { 
+        color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px; 
+        transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: inline-block;
+    }
+    nav a:hover { color: var(--secondary); transform: translateY(-2px); }
+    nav a.active { color: var(--primary); }
+
+    .theme-toggle { 
+      width: 40px; height: 40px; border-radius: 10px; border: none; cursor: pointer; 
+      display: grid; place-items: center; background: var(--surface); color: var(--text);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: 0.3s;
+    }
+    .theme-toggle:hover { background: var(--primary); color: white; }
+
+    main { width: 90%; max-width: 1100px; margin: 60px auto; text-align: center; }
+    main h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 3px; color: var(--secondary); margin-bottom: 12px; font-weight: 700; }
+    main h1 { font-size: 3rem; margin: 0; font-weight: 800; line-height: 1.2; }
+    main h1::after {
+      content: ""; width: 80px; height: 5px; background: var(--secondary);
+      display: block; margin: 15px auto 0; border-radius: 10px;
+    }
+    .desc { max-width: 650px; margin: 25px auto 60px; color: var(--muted); line-height: 1.7; font-size: 1.05rem; }
+
+    .team { display: flex; flex-wrap: wrap; justify-content: center; gap: 35px; }
+    
+    .member {
+      background: var(--surface); padding: 45px 30px; border-radius: 30px; width: 280px; 
+      box-shadow: var(--card-shadow); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: pointer; opacity: 0; transform: translateY(40px); border: 1px solid rgba(46,125,50,0.05);
+      position: relative; overflow: hidden;
+    }
+    .member.show { opacity: 1; transform: translateY(0); }
+    .member::before {
+        content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: var(--primary); opacity: 0; transition: 0.3s;
+    }
+    .member:hover { 
+      transform: translateY(-15px); 
+      box-shadow: 0 30px 60px rgba(0,0,0,0.12), 0 0 25px var(--glow); 
+      border-color: var(--secondary);
+    }
+    .member:hover::before { opacity: 1; }
+    
+    .member img { 
+      width: 150px; height: 150px; object-fit: cover; border-radius: 50%; 
+      margin-bottom: 25px; border: 5px solid var(--bg); 
+      outline: 2px solid var(--primary); transition: 0.5s;
+    }
+    .member:hover img { outline-color: var(--secondary); transform: scale(1.05) rotate(3deg); }
+    .member h3 { margin: 10px 0 5px; color: var(--text); font-size: 22px; font-weight: 700; }
+    .member p { font-size: 14px; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* MODAL UPGRADE */
+    .modal { display: none; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 100%; backdrop-filter: blur(12px); background: rgba(0,0,0,0.6); align-items: center; justify-content: center; }
+    .modal-content { 
+      background: var(--surface); border-radius: 35px; padding: 45px; max-width: 420px; width: 92%; 
+      text-align: center; box-shadow: 0 25px 80px rgba(0,0,0,0.4); animation: slideUp 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .modal-content img { width: 130px; height: 130px; border-radius: 50%; border: 5px solid var(--secondary); margin-bottom: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+    .modal-content h3 { color: var(--text); font-size: 26px; margin-bottom: 5px; font-weight: 800; }
+    .role-tag { font-weight: 700; color: var(--primary); font-size: 13px; text-transform: uppercase; margin-bottom: 15px; display: block; letter-spacing: 1px; }
+    .bio-text { font-size: 14px; line-height: 1.7; margin-bottom: 25px; color: var(--muted); padding: 0 15px; font-style: italic; }
+    
+    .modal-info { text-align: left; background: rgba(46,125,50,0.05); padding: 20px; border-radius: 20px; margin-bottom: 20px; }
+    .modal-info p { font-size: 13px; margin: 10px 0; display: flex; justify-content: space-between; border-bottom: 1px solid rgba(0,0,0,0.04); padding-bottom: 8px; }
+    .modal-info strong { color: var(--primary); }
+
+    .cta-btn { 
+      display: block; margin-top: 20px; padding: 16px; background: var(--secondary); color: white; 
+      border-radius: 15px; text-decoration: none; font-weight: 700; font-size: 15px;
+      transition: 0.3s; box-shadow: 0 8px 20px rgba(255,152,0,0.3);
+    }
+    .cta-btn:hover { background: #e68a00; transform: translateY(-3px); box-shadow: 0 12px 25px rgba(255,152,0,0.4); }
+    
+    .close-btn { margin-top: 12px; width: 100%; padding: 12px; background: transparent; color: var(--muted); border: 2px solid rgba(0,0,0,0.1); border-radius: 15px; cursor: pointer; font-weight: 600; transition: 0.3s; }
+    .close-btn:hover { background: rgba(0,0,0,0.05); color: var(--text); }
+
+    footer { padding: 60px 0; text-align: center; color: var(--muted); border-top: 1px solid rgba(46,125,50,0.1); margin-top: 100px; }
+    footer strong { color: var(--primary); }
+
+    @keyframes slideUp { from { transform: translateY(60px) scale(0.9); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+    @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+  </style>
+</head>
+<body onload="document.body.style.opacity='1'">
+
+  <header>
+    <div class="nav">
+      <a href="index.html" class="brand">
+        <div class="logo">AN</div>
+        <div class="brand-text">
+          <h1 style="color:var(--text)">ANGRA Outdoor</h1>
+          <span>Elite Adventure Gear</span>
+        </div>
+      </a>
+
+      <div style="display:flex; align-items:center; gap:30px;">
+        <nav>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="profil.html" class="active">Tentang</a></li>
+            <li><a href="produk.html">Gear Store</a></li>
+          </ul>
+        </nav>
+
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle Mode">
+          <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h2>The Visionaries Behind the Brand</h2>
+    <h1>Founder ANGRA</h1>
+    <p class="desc">Dua sahabat dengan satu visi: menghadirkan perlengkapan premium untuk performa maksimal di lapangan hijau dan ketangguhan di puncak gunung. Gear terbaik untuk lapangan & petualangan.</p>
+
+    <div class="team">
+      <div class="member" onclick="showBio('Angga Pratama','Football Specialist ⚽','Bogor, 14 Oktober 2008','Sepak bola, Olahraga','foto/1.jpeg','music/3.mpeg','angga_102008','6289508544223','Berfokus pada engineering gear sepak bola modern untuk meningkatkan kontrol dan kecepatan pemain di lapangan.')">
+        <img src="foto/1.jpeg" alt="Angga Pratama">
+        <h3>Angga Pratama</h3>
+        <p>Football Expert</p>
+      </div>
+
+      <div class="member" onclick="showBio('Rafa Abiansyah','Outdoor Gear Specialist 🏕️','Depok, 24 Oktober 2008','Hiking, Eksplorasi','foto/6.png','music/2.mpeg','rapaesssss','62895706529988','Pakar dalam material teknis untuk cuaca ekstrem, memastikan setiap pendakian aman dengan perlengkapan yang reliabel.')">
+        <img src="foto/6.png" alt="Rafa Abiansyah">
+        <h3>Rafa Abiansyah</h3>
+        <p>Outdoor Expert</p>
+      </div>
+    </div>
+  </main>
+
+  <div id="bioModal" class="modal">
+    <div class="modal-content">
+      <img id="bioImg" src="" alt="">
+      <h3 id="bioName"></h3>
+      <span id="bioRole" class="role-tag"></span>
+      <p id="bioStatement" class="bio-text"></p>
+      
+      <div class="modal-info">
+        <p><strong>📍 Domisili:</strong> <span id="bioTTL"></span></p>
+        <p><strong>🔥 Keahlian:</strong> <span id="bioHobi"></span></p>
+        <p><strong>📸 Instagram:</strong> <span id="bioIG"></span></p>
+      </div>
+
+      <a id="ctaWhatsApp" href="#" target="_blank" class="cta-btn">
+        Konsultasi Gear Sekarang 🚀
+      </a>
+
+      <audio id="bioMusic"></audio>
+      <button class="close-btn" onclick="closeBio()">Tutup Profil</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 <strong>ANGRA Outdoor</strong> – Gear Terbaik untuk Lapangan & Petualangan</p>
+  </footer>
+
+  <script>
+    // Logic Modal Upgrade
+    function showBio(nama, role, ttl, hobi, imgSrc, musicSrc, ig, wa, bioText) {
+      document.getElementById("bioName").innerText = nama;
+      document.getElementById("bioRole").innerText = role;
+      document.getElementById("bioTTL").innerText = ttl;
+      document.getElementById("bioHobi").innerText = hobi;
+      document.getElementById("bioImg").src = imgSrc;
+      document.getElementById("bioStatement").innerText = bioText;
+      document.getElementById("bioIG").innerHTML = `<a href="https://instagram.com/${ig}" target="_blank" style="color:var(--secondary); text-decoration:none; font-weight:700;">@${ig}</a>`;
+      
+      // Update CTA WhatsApp
+      document.getElementById("ctaWhatsApp").href = `https://wa.me/${wa}?text=Halo%20${nama},%20saya%20ingin%20konsultasi%20mengenai%20gear%20ANGRA%20Outdoor.`;
+
+      const audio = document.getElementById("bioMusic");
+      audio.src = musicSrc;
+      audio.play().catch(() => console.log("Audio play deferred: Interaction required"));
+
+      document.getElementById("bioModal").style.display = "flex";
+    }
+
+    function closeBio() {
+      const audio = document.getElementById("bioMusic");
+      audio.pause();
+      audio.currentTime = 0;
+      const modal = document.getElementById("bioModal");
+      modal.style.animation = "fadeOut 0.3s forwards";
+      setTimeout(() => { 
+        modal.style.display = "none"; 
+        modal.style.animation = ""; 
+      }, 300);
+    }
+
+    // Scroll Observer (Micro-interactions)
+    const members = document.querySelectorAll(".member");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    members.forEach(member => observer.observe(member));
+
+    // Theme Toggle
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    
+    themeToggle.addEventListener('click', () => {
+      const isDark = root.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      updateThemeIcon(isDark);
+    });
+
+    function updateThemeIcon(isDark) {
+      themeIcon.innerHTML = isDark 
+        ? '<path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z" stroke="currentColor"/>' 
+        : '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="currentColor"/>';
+    }
+
+    if (localStorage.getItem('theme') === 'dark') {
+      root.classList.add('dark');
+      updateThemeIcon(true);
+    }
+  </script>
+</body>
+</html>

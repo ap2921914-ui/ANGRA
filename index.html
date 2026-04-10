@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANGRA Outdoor | Elite Adventure Gear</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ====== Design System & Variables ====== */
+    :root {
+      --primary: #2e7d32;
+      --primary-glow: rgba(46, 125, 50, 0.4);
+      --secondary: #ff9800;
+      --secondary-glow: rgba(255, 152, 0, 0.4);
+      --bg-light: #f4f7f4;
+      --text-dark: #1a1a1a;
+      --glass: rgba(255, 255, 255, 0.75);
+      --glass-border: rgba(255, 255, 255, 0.4);
+      --radius-lg: 30px;
+      --radius-sm: 15px;
+      --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-light: #121212;
+      --text-dark: #f4f7f4;
+      --glass: rgba(30, 30, 30, 0.8);
+      --glass-border: rgba(255, 255, 255, 0.1);
+    }
+
+    /* ====== Reset & Global ====== */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    
+    html { scroll-behavior: smooth; }
+
+    body { 
+      font-family: 'Poppins', sans-serif; 
+      background: var(--bg-light); 
+      color: var(--text-dark); 
+      line-height: 1.7;
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+    }
+
+    /* ====== Glass Navbar ====== */
+    header {
+      background: var(--glass);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      padding: 15px 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      border-bottom: 1px solid var(--glass-border);
+      transition: var(--transition);
+    }
+
+    .logo { 
+      font-weight: 800; font-size: 1.5rem; color: var(--primary); 
+      letter-spacing: -1px; text-decoration: none;
+    }
+    .logo span { color: var(--secondary); }
+
+    nav ul { display: flex; list-style: none; gap: 30px; align-items: center; }
+    nav ul li a { 
+      color: var(--text-dark); text-decoration: none; font-weight: 500; 
+      font-size: 0.9rem; transition: var(--transition); opacity: 0.8;
+    }
+    nav ul li a:hover { color: var(--primary); opacity: 1; }
+
+    #theme-toggle {
+      background: none; border: 1px solid var(--primary); 
+      color: var(--primary); padding: 5px 12px; border-radius: 20px;
+      cursor: pointer; font-size: 0.8rem; font-weight: 600;
+    }
+
+    /* ====== Hero Section ====== */
+    .hero {
+      height: 100vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 0 20px;
+      background: linear-gradient(135deg, rgba(46, 125, 50, 0.7), rgba(255, 152, 0, 0.4)), 
+                  url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=2070') center/cover;
+      background-attachment: fixed;
+      color: white;
+    }
+
+    .hero-content { animation: fadeInUp 1s forwards; transform: scale(0.95); opacity: 0; }
+    @keyframes fadeInUp { to { opacity: 1; transform: scale(1); } }
+
+    .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+    .hero p { font-size: 1.1rem; max-width: 600px; margin: 0 auto 35px; opacity: 0.9; }
+
+    .cta-btn { 
+      padding: 16px 45px; background: var(--secondary); color: white; 
+      font-weight: 700; border-radius: 50px; text-decoration: none; 
+      display: inline-block; transition: var(--transition);
+      box-shadow: 0 10px 20px var(--secondary-glow);
+    }
+    .cta-btn:hover { 
+      transform: translateY(-5px); 
+      box-shadow: 0 15px 30px var(--secondary-glow);
+      filter: brightness(1.1);
+    }
+
+    /* ====== Trust Badges (Glass Cards) ====== */
+    .trust-badges {
+      display: flex; justify-content: center; gap: 20px; 
+      margin-top: -50px; padding: 0 5%; flex-wrap: wrap;
+    }
+    .badge-card {
+      background: var(--glass); backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border); padding: 25px;
+      border-radius: var(--radius-sm); width: 220px; text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: var(--transition);
+    }
+    .badge-card:hover { transform: translateY(-10px); background: white; }
+    .badge-card i { font-size: 2rem; display: block; margin-bottom: 10px; }
+    .badge-card span { font-weight: 600; font-size: 0.85rem; color: var(--primary); letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ====== Sections ====== */
+    section { padding: 100px 10% 60px; opacity: 0; transform: translateY(30px); transition: 1s ease-out; }
+    section.visible { opacity: 1; transform: translateY(0); }
+
+    .section-title { font-size: 2.5rem; font-weight: 800; color: var(--primary); margin-bottom: 15px; }
+    .subtitle { color: #666; max-width: 700px; margin: 0 auto 50px; }
+
+    /* Brand Storytelling */
+    .brand-story { background: var(--bg-light); text-align: center; }
+    .story-box { 
+      background: white; padding: 60px; border-radius: var(--radius-lg); 
+      box-shadow: 0 20px 50px rgba(0,0,0,0.03);
+    }
+    .story-box p { font-size: 1.1rem; line-height: 2; color: #555; }
+
+    /* ====== Services/Categories ====== */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+    .service-card {
+      background: var(--glass); border: 1px solid var(--glass-border);
+      padding: 50px 30px; border-radius: var(--radius-lg);
+      transition: var(--transition); position: relative; overflow: hidden;
+      text-align: center;
+    }
+    .service-card:hover { 
+      transform: translateY(-15px); background: white; 
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08); 
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+    }
+    .service-icon { font-size: 3.5rem; margin-bottom: 20px; display: block; }
+    .service-card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 15px; }
+
+    /* ====== Contact Form ====== */
+    .contact-container { 
+      max-width: 700px; margin: 0 auto; background: var(--glass);
+      padding: 50px; border-radius: var(--radius-lg); border: 1px solid var(--glass-border);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+    }
+    .contact-container input, .contact-container textarea {
+      width: 100%; padding: 18px 25px; margin-bottom: 20px; border-radius: var(--radius-sm);
+      border: 1px solid #ddd; background: rgba(255,255,255,0.5); 
+      font-family: inherit; transition: var(--transition);
+    }
+    .contact-container input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 15px var(--primary-glow); }
+    .form-btn {
+      width: 100%; padding: 18px; background: var(--primary); color: white;
+      border: none; border-radius: var(--radius-sm); font-weight: 700; cursor: pointer;
+      transition: var(--transition);
+    }
+    .form-btn:hover { background: #1b5e20; box-shadow: 0 10px 20px var(--primary-glow); }
+
+    /* ====== Footer ====== */
+    footer { 
+      background: #1a1a1a; color: white; padding: 80px 10% 40px; 
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+    .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-bottom: 50px; }
+    .footer-info h3 { font-size: 2rem; color: var(--secondary); margin-bottom: 20px; }
+    .footer-info p { opacity: 0.6; }
+    .footer-map iframe { border-radius: var(--radius-sm); filter: grayscale(1) invert(0.9); }
+
+    /* ====== Sticky WhatsApp ====== */
+    .cta-sticky {
+      position: fixed; bottom: 30px; right: 30px; 
+      background: #25d366; color: white; padding: 15px 30px;
+      border-radius: 50px; font-weight: 700; text-decoration: none;
+      box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3); z-index: 1001;
+      transition: var(--transition);
+    }
+    .cta-sticky:hover { transform: scale(1.05); }
+
+    /* ====== Responsive ====== */
+    @media (max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      header { padding: 15px 20px; }
+      nav { display: none; } /* Could add a hamburger menu here */
+      .badge-card { width: 100%; }
+      .contact-container { padding: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="main-header">
+    <a href="#" class="logo">ANGRA<span>.Outdoor</span></a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="profil.html">Tentang</a></li>
+        <li><a href="produk.html">Gear Store</a></li>
+        <li><button id="theme-toggle">Dark Mode</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Elevate Your<br>Adventure.</h1>
+      <p>Premium outdoor and sports gear engineered for those who dare to conquer the field and the peaks.</p>
+      <a href="#" class="cta-btn">Explore Collection</a>
+    </div>
+  </section>
+
+  <div class="trust-badges">
+    <div class="badge-card">
+      <i>🚀</i>
+      <span>Express Delivery</span>
+    </div>
+    <div class="badge-card">
+      <i>🛡️</i>
+      <span>Elite Warranty</span>
+    </div>
+    <div class="badge-card">
+      <i>💎</i>
+      <span>Authentic Quality</span>
+    </div>
+    <div class="badge-card">
+      <i>🌲</i>
+      <span>Eco-Conscious</span>
+    </div>
+  </div>
+
+  <section class="brand-story">
+    <div class="story-box">
+      <h2 class="section-title">Dari Lapangan Hijau ke Puncak Gunung</h2>
+      <p>
+        ANGRA lahir dari keyakinan bahwa performa terbaik membutuhkan perlengkapan tanpa kompromi. 
+        Kami menggabungkan presisi atletis dengan ketangguhan penjelajah alam. 
+        Apapun medannya—baik rumput stadion yang basah maupun jalur berbatu menuju puncak—kami ada untuk memastikan Anda tetap unggul.
+      </p>
+    </div>
+  </section>
+
+  <section id="categories">
+    <div style="text-align: center;">
+      <h2 class="section-title">Product Categories</h2>
+      <p class="subtitle">Designed for performance. Built for durability.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">⚽</span>
+        <h3>Pro Football</h3>
+        <p>Sepatu grade profesional dan jersey dengan teknologi moisture-wicking tercanggih.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🏔️</span>
+        <h3>Alpine Gear</h3>
+        <p>Carrier ergonomis dan tenda ultralight yang teruji di cuaca ekstrem.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">⌚</span>
+        <h3>Elite Accessories</h3>
+        <p>Lengkapi petualangan Anda dengan instrumen presisi dan perlengkapan taktis.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div style="text-align: center;">
+      <h2 class="section-title">Concierge Service</h2>
+      <p class="subtitle">Konsultasikan kebutuhan gear Anda dengan spesialis kami.</p>
+    </div>
+    <div class="contact-container">
+      <form>
+        <input type="text" placeholder="Nama Lengkap" required>
+        <input type="email" placeholder="Email Premium Anda" required>
+        <textarea rows="4" placeholder="Bagaimana kami bisa membantu petualangan Anda?"></textarea>
+        <button type="submit" class="form-btn">Kirim Permintaan</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-info">
+        <h3>ANGRA</h3>
+        <p>The choice of elite athletes and world-class explorers.</p>
+        <br>
+        <p>© 2026 ANGRA Outdoor. Built for Excellence.</p>
+      </div>
+      <div class="footer-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126906.1834199971!2d106.789124!3d-6.402484!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69eb965a7e6573%3A0x6a0c5c3088b9016c!2sCibinong%2C%20Bogor%20Regency%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1715423120000!5m2!1sen!2sid" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" class="cta-sticky">Chat with Specialist</a>
+
+  <script>
+    // Scroll Reveal Effect
+    const observerOptions = { threshold: 0.1 };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('section').forEach(section => observer.observe(section));
+
+    // Theme Toggle Logic
+    const toggleBtn = document.getElementById('theme-toggle');
+    toggleBtn.addEventListener('click', () => {
+      const currentTheme = document.body.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        document.body.removeAttribute('data-theme');
+        toggleBtn.innerText = 'Dark Mode';
+      } else {
+        document.body.setAttribute('data-theme', 'dark');
+        toggleBtn.innerText = 'Light Mode';
+      }
+    });
+
+    // Header Scroll Effect
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('main-header');
+      if (window.scrollY > 50) {
+        header.style.padding = '10px 5%';
+        header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+      } else {
+        header.style.padding = '15px 5%';
+        header.style.boxShadow = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
